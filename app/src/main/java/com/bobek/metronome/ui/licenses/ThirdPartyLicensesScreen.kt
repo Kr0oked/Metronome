@@ -18,7 +18,6 @@
 
 package com.bobek.metronome.ui.licenses
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -61,9 +60,7 @@ fun ThirdPartyLicensesScreen(
             modifier = Modifier.fillMaxSize().padding(padding),
         ) {
             items(libraryNames) { libraryName ->
-                ListItem(
-                    modifier = Modifier.clickable { onLibraryClick(libraryName) },
-                ) {
+                ListItem(onClick = { onLibraryClick(libraryName) }) {
                     Text(libraryName)
                 }
             }
